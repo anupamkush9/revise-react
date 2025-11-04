@@ -61,14 +61,16 @@ function Login() {
         <div className="row g-0">
           <div className="col-md-5 d-none d-md-flex align-items-center justify-content-center" style={{ background: "linear-gradient(135deg,#6f42c1,#20c997)", color: "#fff" }}>
             <div className="text-center p-4">
-              <h2 className="fw-bold">Welcome Back</h2>
+              <h2 className="text-blue-500 text-blue-900">Welcome Back</h2>
               <p className="mb-0">Sign in to manage your blogs and create new posts.</p>
             </div>
           </div>
-
           <div className="col-md-7">
             <div className="p-5">
               <div className="mb-4">
+                  <h1 className="text-3xl font-bold p3-4 bg-blue-200 py-4 rounded-md text-center mb-4">   
+                    Welcome
+                  </h1>
                 <div className="d-flex align-items-center mb-2">
                   <div
                     style={{
