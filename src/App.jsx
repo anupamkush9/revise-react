@@ -6,6 +6,7 @@ import DarkModeCard from "./DarkMode.jsx";
 import FlexGrowShrinkDemo from "./FlexGrow.jsx";
 import PositionExamples from "./Position.jsx";
 import TransitionExamples from "./Transition.jsx";
+import TailwindTableDemo from "./Table.jsx";
 
 function App() {
 
@@ -18,6 +19,7 @@ function App() {
       {/* <FlexGrowShrinkDemo></FlexGrowShrinkDemo> */}
       {/* <PositionExamples></PositionExamples> */}
       {/* <TransitionExamples></TransitionExamples> */}
+      {/* <TailwindTableDemo></TailwindTableDemo> */}
     </>
   )
 }
