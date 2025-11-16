@@ -8,7 +8,7 @@ import PositionExamples from "./Position.jsx";
 import TransitionExamples from "./Transition.jsx";
 import TailwindTableDemo from "./Table.jsx";
 import BorderOutlineExamples from "./BorderOutline.jsx";
-
+import SizePropertiesDemo from "./SizeProperties.jsx";
 
 function App() {
 
@@ -22,7 +22,8 @@ function App() {
       {/* <PositionExamples></PositionExamples> */}
       {/* <TransitionExamples></TransitionExamples> */}
       {/* <TailwindTableDemo></TailwindTableDemo> */}
-      <BorderOutlineExamples></BorderOutlineExamples>
+      {/* <BorderOutlineExamples></BorderOutlineExamples> */}
+      <SizePropertiesDemo></SizePropertiesDemo>
     </>
   )
 }
