@@ -7,6 +7,8 @@ import FlexGrowShrinkDemo from "./FlexGrow.jsx";
 import PositionExamples from "./Position.jsx";
 import TransitionExamples from "./Transition.jsx";
 import TailwindTableDemo from "./Table.jsx";
+import BorderOutlineExamples from "./BorderOutline.jsx";
+
 
 function App() {
 
@@ -20,6 +22,7 @@ function App() {
       {/* <PositionExamples></PositionExamples> */}
       {/* <TransitionExamples></TransitionExamples> */}
       {/* <TailwindTableDemo></TailwindTableDemo> */}
+      <BorderOutlineExamples></BorderOutlineExamples>
     </>
   )
 }
