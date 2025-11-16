@@ -1,20 +1,12 @@
 
 import { useState, useEffect } from "react";
-
+import Flex from "./Flex.jsx";
 function App() {
-  
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-      document.title = `You clicked ${count} times`;
-  }, [count]);
-
 
   return (
     <>
-      <button onClick={() => setCount((prevCount) => prevCount + 1)}>
-          Click {count} times{" "}
-      </button>
+      <Flex></Flex>
+
     </>
   )
 }
