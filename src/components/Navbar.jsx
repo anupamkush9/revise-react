@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux'
 import { Link } from "react-router";
 
 const Navbar = () => {
-    const items = useSelector((state)=>state.cart)
+    const items = useSelector((state)=>state.cart.items)
   return (
     <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}>
         <span>Redux Tutorial</span>

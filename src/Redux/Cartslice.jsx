@@ -1,18 +1,29 @@
 import {createSlice} from "@reduxjs/toolkit"
 
+const initialState={
+    items:localStorage.getItem('cart')?JSON.parse(localStorage.getItem('cart')):[]
+}
+
 const cartSlice = createSlice({
     name:"Cart",
-    initialState:[],
+    initialState,
     reducers:{
         add(state,action){
-            state.push(action.payload);
+            state.items.push(action.payload);
+            localStorage.setItem('cart',JSON.stringify(state.items))
+            
         },
         remove(state,action){
-            return state.filter((item)=>item.id !== action.payload);
+            const cartData = state.items.filter((item)=>item.id !== action.payload);
+            state.items = cartData;
+            localStorage.setItem('cart',JSON.stringify(state.items))
+        },
+        clearAllItems:(state)=>{
+            state.items=[]
         }
     }
 
 })
 
-export const {add,remove} = cartSlice.actions;
+export const {add,remove, clearAllItems} = cartSlice.actions;
 export default cartSlice.reducer;

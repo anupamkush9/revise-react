@@ -1,23 +1,22 @@
 import React,{useEffect} from 'react'
 import { add } from '../Redux/Cartslice'
 import { useDispatch, useSelector } from 'react-redux'
-import { STATUSES, fetchproducts } from '../Redux/ProductSlice'
+import { fetchProducts } from '../Redux/ProductSlice'
 
 
 const Home = () => {
     const dispatch =useDispatch();
-    const {data:products,status}= useSelector((state)=>state.product)
-    // we have renamed data variable to products
-
-
     useEffect(()=>{
-       dispatch(fetchproducts());  
+       dispatch(fetchProducts());  
     },[])
+    const {items:products, status}= useSelector((state)=>state.product)
+    // we have renamed items variable to products
+
 
     const handleadd =(product)=>{
      dispatch(add(product));
     }
-    if(status === STATUSES.Loading){
+    if(status =="undefined"){
         return <h2 style={{fontWeight:"bolder"}}>Loading...</h2>
     }
 
