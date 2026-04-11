@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Stop Event Bubbling</title>
+</head>
+<body>
+
+  <div id="parent" style="padding:40px; background-color:lightcoral;">
+    Parent Div
+    <br /><br />
+    <button id="child">Click Me</button>
+  </div>
+
+  <script>
+    document.getElementById("parent").addEventListener("click", function () {
+      console.log("Parent clicked");
+    });
+
+    document.getElementById("child").addEventListener("click", function (event) {
+      event.stopPropagation(); // ⛔ stops bubbling
+      console.log("Child clicked only");
+    });
+  </script>
+
+</body>
+</html>

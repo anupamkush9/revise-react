@@ -1,9 +1,9 @@
 function Student({std}){
     return (
-        <div>
-            <h5>student Name: {std.name}</h5>
-            <h5>student Age: {std.age}</h5>
-            <h5>student email: {std.email}</h5>
+        <div className="student-card">
+            <h5><span>👤 Name:</span> {std.name}</h5>
+            <h5><span>🎂 Age:</span> {std.age}</h5>
+            <h5><span>📧 Email:</span> {std.email}</h5>
         </div>
     )
 }

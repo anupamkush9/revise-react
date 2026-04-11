@@ -73,7 +73,7 @@ function App() {
   ]
 
   return (
-    <>
+    <div className="app-container">
     {
       collegeData.map((clg, index)=>(
         <div key={index}>
@@ -81,7 +81,7 @@ function App() {
         </div>
       ))
     }
-    </>
+    </div>
   );
 }
 
