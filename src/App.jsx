@@ -1,64 +1,45 @@
-import { useState, useEffect } from "react";
+import React from "react";
 
-function UserSearch() {
-  const [search, setSearch] = useState("");
-  const [users, setUsers] = useState([]);
-  const [loading, setLoading] = useState(false);
+export default function App() {
 
-  const fetchUsers = async (query) => {
-
-    try {
-      setLoading(true);
-
-      const response = await fetch(
-        `https://jsonplaceholder.typicode.com/users?name_like=${query}`
-      );
-
-      const data = await response.json();
-      setUsers(data);
-    } catch (error) {
-      console.error("Error fetching users:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      fetchUsers(search);
-    }, 500);
-
-    return () => clearTimeout(timer);
-  }, [search]);
+  const images = [];
+  for (let index = 0; index < 20; index++) {
+    images.push({
+      id: index + 1,
+      url: `https://picsum.photos/600/400?random=${index + 1}`,
+    });
+  }
 
   return (
     <div style={{ padding: "20px" }}>
-      <h2>User Search</h2>
+      <h1>React Image Lazy Loading Demo</h1>
+      <p>
+        Open DevTools → Network tab and scroll slowly. Images will load as they
+        come into view.
+      </p>
 
-      <input
-        type="text"
-        placeholder="Search users..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        style={{
-          padding: "8px",
-          width: "300px",
-          marginBottom: "20px",
-        }}
-      />
+      {images.map((image) => (
+        <div
+          key={image.id}
+          style={{
+            marginBottom: "50px",
+          }}
+        >
+          <h3>Image #{image.id}</h3>
 
-      {loading && <p>Loading...</p>}
-
-      <ul>
-        {users.map((user) => (
-          <li key={user.id}>
-            {user.name} - {user.email}
-          </li>
-        ))}
-      </ul>
+          <img
+            src={image.url}
+            alt={`Image ${image.id}`}
+            loading="lazy"
+            width="600"
+            height="400"
+            style={{
+              display: "block",
+              borderRadius: "8px",
+            }}
+          />
+        </div>
+      ))}
     </div>
   );
 }
-
-export default UserSearch;
