@@ -1,40 +1,64 @@
-// WITHOUT useCallback - Child re-renders every time!
+import { useState, useEffect } from "react";
 
-import React, { useState, useCallback } from 'react';
-import { ChildButton } from './ChildButton';
+function UserSearch() {
+  const [search, setSearch] = useState("");
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(false);
 
-export default function App() {
-  const [count, setCount] = useState(0);
-  const [text, setText] = useState('');
+  const fetchUsers = async (query) => {
 
-  // // ❌ This function is re-created on EVERY render
-  // const handleClick = () => {
-  //   console.log('Button clicked!');
-  // };
+    try {
+      setLoading(true);
+
+      const response = await fetch(
+        `https://jsonplaceholder.typicode.com/users?name_like=${query}`
+      );
+
+      const data = await response.json();
+      setUsers(data);
+    } catch (error) {
+      console.error("Error fetching users:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
 
-  // ✅ Function is memoized - same reference across renders
-  const handleClick = useCallback(() => {
-    console.log('Button clicked!');
-  }, []); // Empty dependencies = never changes
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      fetchUsers(search);
+    }, 500);
 
+    return () => clearTimeout(timer);
+  }, [search]);
 
   return (
-    <div>
-      <input 
-        value={text} 
-        onChange={(e) => setText(e.target.value)} 
-        placeholder="Type something..."
+    <div style={{ padding: "20px" }}>
+      <h2>User Search</h2>
+
+      <input
+        type="text"
+        placeholder="Search users..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        style={{
+          padding: "8px",
+          width: "300px",
+          marginBottom: "20px",
+        }}
       />
-      <button onClick={() => setCount(count + 1)}>
-        Count: {count}
-      </button>
-      
-      {/* Child re-renders every time parent renders */}
-      <ChildButton onClick={handleClick} label="Click Me" />
+
+      {loading && <p>Loading...</p>}
+
+      <ul>
+        {users.map((user) => (
+          <li key={user.id}>
+            {user.name} - {user.email}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
 
-// Every keystroke or count change causes "Click Me rendered!" in console
-// because handleClick is a NEW function each time!
+export default UserSearch;
