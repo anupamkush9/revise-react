@@ -55,7 +55,9 @@ export default function ApiSearchCard() {
   };
 
   useEffect(() => {
-    if (!searchTerm.trim()) {
+    const trimmedSearch = searchTerm.trim();
+
+    if (!trimmedSearch) {
       setUsers([]);
       setLoading(false);
       return;
@@ -63,11 +65,11 @@ export default function ApiSearchCard() {
 
     setLoading(true);
 
-    fetch("https://jsonplaceholder.typicode.com/users")
+    fetch(`https://jsonplaceholder.typicode.com/users?name_like=${encodeURIComponent(trimmedSearch)}`)
       .then((response) => response.json())
       .then((data) => {
         const filtered = data.filter((user) =>
-          user.name.toLowerCase().includes(searchTerm.toLowerCase())
+          user.name.toLowerCase().includes(trimmedSearch.toLowerCase())
         );
         setUsers(filtered);
       })
