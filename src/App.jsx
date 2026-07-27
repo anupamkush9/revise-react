@@ -1,45 +1,27 @@
-import React from "react";
+import LocalSearchCard from "./components/LocalSearchCard";
+import ApiSearchCard from "./components/ApiSearchCard";
 
 export default function App() {
-
-  const images = [];
-  for (let index = 0; index < 20; index++) {
-    images.push({
-      id: index + 1,
-      url: `https://picsum.photos/600/400?random=${index + 1}`,
-    });
-  }
-
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>React Image Lazy Loading Demo</h1>
-      <p>
-        Open DevTools → Network tab and scroll slowly. Images will load as they
-        come into view.
-      </p>
-
-      {images.map((image) => (
-        <div
-          key={image.id}
-          style={{
-            marginBottom: "50px",
-          }}
-        >
-          <h3>Image #{image.id}</h3>
-
-          <img
-            src={image.url}
-            alt={`Image ${image.id}`}
-            loading="lazy"
-            width="600"
-            height="400"
-            style={{
-              display: "block",
-              borderRadius: "8px",
-            }}
-          />
+    <div className="min-vh-100 bg-light py-5">
+      <div className="container">
+        <div className="text-center mb-4">
+          <h1 className="display-6 fw-bold text-primary">React Autocomplete Demo</h1>
+          <p className="text-muted mb-0">
+            Search instantly using local data or live API results.
+          </p>
         </div>
-      ))}
+
+        <div className="row g-4">
+          <div className="col-lg-6">
+            <LocalSearchCard />
+          </div>
+
+          <div className="col-lg-6">
+            <ApiSearchCard />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
