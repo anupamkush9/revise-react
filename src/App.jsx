@@ -1,14 +1,22 @@
-import useFetch from "./useFetch"
+import React from 'react';
+import useFetch from './useFetch';
 
+const App = () => {
+    const { data, loading, error } = useFetch('https://jsonplaceholder.typicode.com/posts');
 
-function App() {
-  const  [data, loading] = useFetch("https://jsonplaceholder.typicode.com/todos/1");
+    if (loading) return <p>Loading...</p>;
+    if (error) return <p>Error: {error.message}</p>;
 
-  return (
-      <div>
-          {loading ? <p>Loading...</p> : <p>Data: {JSON.stringify(data)}</p>}
-      </div>
-  )
-}
+    return (
+        <div>
+            <h1>Posts</h1>
+            <ul>
+                {data.map(post => (
+                    <li key={post.id}>{post.title}</li>
+                ))}
+            </ul>
+        </div>
+    );
+};
 
 export default App;
